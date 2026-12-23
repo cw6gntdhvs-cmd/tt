@@ -1,217 +1,317 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AZ's menu</title>
-    <style>
-        *, *::before, *::after {
-            box-sizing: border-box;
-        }
-        
-        body {
-            margin: 0;
-            padding: 40px 20px;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            color: #2c3e50;
-            background-color: #fafafa;
-            line-height: 1.6;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        .container {
-            width: 100%;
-            max-width: 650px;
-            margin: 0 auto;
-            background: #ffffff;
-            padding: 40px;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
-        }
+<meta name="theme-color" content="#101410">
 
-        header {
-            margin-bottom: 35px;
-            border-bottom: 2px solid #f1f2f6;
-            padding-bottom: 20px;
-        }
+<title>Product Catalogue</title>
 
-        h1 {
-            font-size: 24px;
-            font-weight: 600;
-            color: #1a252f;
-            margin: 0 0 8px 0;
-            letter-spacing: -0.5px;
-        }
+<style>
+:root {
+    --bg: #101410;
+    --surface: #191f1a;
+    --surface-light: #222a23;
+    --accent: #8bc49a;
+    --accent-dark: #253b2b;
+    --text: #f0f3ef;
+    --muted: #929d93;
+    --border: #2b342c;
+}
 
-        .subtitle {
-            font-size: 14px;
-            color: #7f8c8d;
-            margin: 0;
-        }
+* {
+    box-sizing: border-box;
+}
 
-        section {
-            margin-bottom: 35px;
-        }
+body {
+    margin: 0;
+    padding: 0 16px 40px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+}
 
-        section:last-of-type {
-            margin-bottom: 0;
-        }
+.container {
+    width: 100%;
+    max-width: 520px;
+    margin: auto;
+}
 
-        h2 {
-            font-size: 14px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: #34495e;
-            margin: 0 0 20px 0;
-            border-left: 3px solid #3498db;
-            padding-left: 10px;
-        }
+/* Header */
 
-        .product-list, .contact-list {
-            margin: 0;
-            padding: 0;
-            list-style: none;
-        }
+header {
+    padding: 28px 4px 22px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+}
 
-        .product-item {
-            padding: 16px 0;
-            border-bottom: 1px solid #f1f2f6;
-        }
+.header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
 
-        .product-item:first-child {
-            padding-top: 0;
-        }
+.logo {
+    font-size: 23px;
+    font-weight: 750;
+    letter-spacing: -0.8px;
+}
 
-        .product-item:last-child {
-            border-bottom: none;
-            padding-bottom: 0;
-        }
+.status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--accent);
+    font-size: 12px;
+    background: var(--accent-dark);
+    padding: 7px 11px;
+    border-radius: 20px;
+}
 
-        .product-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-        }
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+}
 
-        .product-name {
-            font-weight: 600;
-            color: #2c3e50;
-            font-size: 15px;
-        }
+.subtitle {
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 13px;
+}
 
-        .product-price {
-            font-weight: 500;
-            color: #e74c3c;
-            font-size: 15px;
-        }
+/* Intro */
 
-        .product-desc {
-            margin: 6px 0 0 0;
-            color: #7f8c8d;
-            font-size: 13.5px;
-        }
+.intro {
+    margin-bottom: 25px;
+}
 
-        .contact-item {
-            padding: 12px 0;
-            border-bottom: 1px solid #f1f2f6;
-        }
+.intro h1 {
+    font-size: 25px;
+    letter-spacing: -0.7px;
+    margin: 0 0 5px;
+}
 
-        .contact-item:first-child {
-            padding-top: 0;
-        }
+.intro p {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0;
+}
 
-        .contact-item:last-child {
-            border-bottom: none;
-            padding-bottom: 0;
-        }
+/* Sections */
 
-        .contact-label {
-            font-weight: 600;
-            color: #95a5a6;
-            text-transform: uppercase;
-            font-size: 11px;
-            letter-spacing: 0.5px;
-            margin-bottom: 4px;
-        }
+.section-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 13px;
+}
 
-        .contact-detail {
-            color: #2c3e50;
-            font-size: 14px;
-        }
-        
-        .contact-detail a {
-            color: #3498db;
-            text-decoration: none;
-        }
-        
-        .contact-detail a:hover {
-            text-decoration: underline;
-        }
-    </style>
+/* Cards */
+
+.product-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.product-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 17px;
+    transition: border-color 0.2s ease;
+}
+
+.product-card:active {
+    border-color: var(--accent);
+}
+
+.product-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.product-name {
+    font-size: 16px;
+    font-weight: 650;
+}
+
+.product-price {
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.product-desc {
+    margin: 9px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Contact card */
+
+.contact-card {
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 19px;
+    margin-bottom: 26px;
+}
+
+.contact-card h2 {
+    margin: 0 0 5px;
+    font-size: 17px;
+}
+
+.contact-card p {
+    margin: 0 0 16px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.contact-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 48px;
+    background: var(--accent);
+    color: #101710;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 750;
+    border-radius: 10px;
+    transition: opacity 0.2s;
+}
+
+.contact-button:active {
+    opacity: 0.75;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding-top: 30px;
+    color: #687269;
+    font-size: 11px;
+}
+
+/* Mobile refinements */
+
+@media (max-width: 380px) {
+    body {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .product-card {
+        padding: 14px;
+    }
+
+    .product-name {
+        font-size: 14px;
+    }
+
+    .product-price {
+        font-size: 13px;
+    }
+}
+</style>
 </head>
+
 <body>
 
-    <div class="container">
+<div class="container">
 
-         <section>
-            <h2>AZ's menu</h2>
-            <ul class="contact-list">
-                <li class="contact-item">
-                    <div class="contact-detail">👍 Active 24z in Southampton</div>
-                    <div class="contact-detail"><a href="https://t.me/unknown19zz">📥 Place order here</a></div>
-                </li>
-                <li class="contact-item">
-                    
-                </li>
-            </ul>
-        </section>
-        
-        <section>
-            <ul class="product-list">
-                <li class="product-item">
-                    <div class="product-header">
-                        <span class="product-name">🇬🇧 Standards</span>
-                        <span class="product-price">$25 / 3.5g</span>
-                    </div>
-                    <p class="product-desc">Stardawg</p>
-                    <p class="product-desc">Amnesia Haze</p>
-                </li>
-                <li class="product-item">
-                    <div class="product-header">
-                        <span class="product-name">🇺🇸 Mids</span>
-                        <span class="product-price">$30 / 3.5g</span>
-                    </div>
-                    <p class="product-desc">Lemon Cherry Gelato</p>
-                    <p class="product-desc">Ligma Haze</p>
-                </li>
-                <li class="product-item">
-                    <div class="product-header">
-                        <span class="product-name">🇺🇸 Tops</span>
-                        <span class="product-price">$35 / 3.5g</span>
-                    </div>
-                    <p class="product-desc">Skittlez</p>
-                    <p class="product-desc">Gushers</p>
-                </li>
-                <li class="product-item">
-                    <div class="product-header">
-                        <span class="product-name">🍃 Shake</span>
-                        <span class="product-price">$10-£20 / 3.5g</span>
-                    </div>
-                    <p class="product-desc">Amnesia Haze Shake ~ £10</p>
-                    <p class="product-desc"><a href="462F3D0E-EEDA-4C65-AE21-947E853B8704.mov">Cali shake ~ £20</a></p>
-                </li>
-                <li class="product-item">
-                    <div class="product-header">
-                        <span class="product-name">🖊️ Spice pens</span>
-                        <span class="product-price">$25</span>
-                    </div>
+    <header>
+        <div class="header-top">
+            <div class="logo">CATALOGUE.</div>
 
-                    <p class="product-desc">The 10/10 Boys</p>
-                    <p class="product-desc">Wholemelts</p>
-                </li>
-            </ul>
-        </section>
-    </div>
+            <div class="status">
+                <span class="status-dot"></span>
+                Online
+            </div>
+        </div>
+
+        <p class="subtitle">
+            Product information and catalogue
+        </p>
+    </header>
+
+    <main>
+
+        <div class="intro">
+            <h1>Our Collection</h1>
+            <p>Browse our available product categories.</p>
+        </div>
+
+        <div class="contact-card">
+            <h2>Get in touch</h2>
+            <p>Contact our team for general product enquiries.</p>
+
+            <a class="contact-button"
+               href="mailto:contact@example.com">
+                Contact us →
+            </a>
+        </div>
+
+        <div class="section-title">
+            Product categories
+        </div>
+
+        <div class="product-list">
+
+            <div class="product-card">
+                <div class="product-top">
+                    <span class="product-name">Category One</span>
+                    <span class="product-price">£25</span>
+                </div>
+                <p class="product-desc">
+                    Product description goes here.
+                </p>
+            </div>
+
+            <div class="product-card">
+                <div class="product-top">
+                    <span class="product-name">Category Two</span>
+                    <span class="product-price">£30</span>
+                </div>
+                <p class="product-desc">
+                    Product description goes here.
+                </p>
+            </div>
+
+            <div class="product-card">
+                <div class="product-top">
+                    <span class="product-name">Category Three</span>
+                    <span class="product-price">£35</span>
+                </div>
+                <p class="product-desc">
+                    Product description goes here.
+                </p>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer>
+        © 2026 Catalogue. All rights reserved.
+    </footer>
+
+</div>
 
 </body>
 </html>
