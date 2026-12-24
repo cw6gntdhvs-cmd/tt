@@ -6,172 +6,469 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b09">
 
-<title>Catalogue</title>
+<title>SO / Catalogue</title>
 
 <style>
 :root {
-    --bg: #080b09;
-    --card: #0d120f;
-    --border: #1d2921;
-    --green: #79d99a;
-    --text: #d6e2d9;
-    --muted: #78877c;
+    --bg:#080b09;
+    --card:#0b100d;
+    --border:#1b2920;
+    --green:#79d99a;
+    --text:#d6e2d9;
+    --muted:#78877c;
+    --red:#d97979;
 }
 
 * {
-    box-sizing: border-box;
+    box-sizing:border-box;
 }
 
 body {
-    margin: 0;
-    padding: 20px 14px 40px;
-    background: var(--bg);
-    color: var(--text);
-    font-family: "SFMono-Regular", Consolas, monospace;
+    margin:0;
+    padding:18px 14px 35px;
+    background:var(--bg);
+    color:var(--text);
+    font-family:"SFMono-Regular",Consolas,monospace;
+    overflow-x:hidden;
 }
+
+/* BACKGROUND */
+
+body::before {
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    pointer-events:none;
+    background-image:
+        linear-gradient(rgba(121,217,154,.02) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(121,217,154,.02) 1px,transparent 1px);
+    background-size:30px 30px;
+}
+
+.scanlines {
+    position:fixed;
+    inset:0;
+    z-index:1000;
+    pointer-events:none;
+    opacity:.07;
+    background:repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(0,0,0,.4) 4px
+    );
+}
+
+/* MAIN */
 
 .container {
-    max-width: 480px;
-    margin: auto;
+    max-width:460px;
+    margin:auto;
 }
 
-/* Header */
+/* HEADER */
 
 header {
-    padding: 12px 0 20px;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 25px;
+    padding:10px 0 17px;
+    border-bottom:1px solid var(--border);
+    margin-bottom:18px;
 }
 
 .logo {
-    font-size: 19px;
-    font-weight: bold;
-    color: var(--green);
-    letter-spacing: -1px;
+    color:var(--green);
+    font-size:20px;
+    font-weight:bold;
+    letter-spacing:-1px;
+    text-shadow:0 0 10px rgba(121,217,154,.15);
 }
 
 .logo span {
-    color: var(--muted);
+    color:var(--muted);
+}
+
+.cursor {
+    display:inline-block;
+    width:7px;
+    height:14px;
+    background:var(--green);
+    margin-left:5px;
+    vertical-align:middle;
+    animation:blink 1s steps(2,start) infinite;
+}
+
+@keyframes blink {
+    to {visibility:hidden;}
 }
 
 .subtitle {
-    color: var(--muted);
-    font-size: 11px;
-    margin-top: 7px;
+    color:var(--muted);
+    font-size:10px;
+    margin-top:6px;
 }
 
-/* Section heading */
+/* STATUS */
+
+.status-bar {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:5px;
+    padding:10px 12px;
+    margin-bottom:21px;
+    transition:border-color .25s,box-shadow .25s;
+}
+
+.status-bar:hover {
+    border-color:#31543b;
+    box-shadow:0 0 10px rgba(121,217,154,.05);
+}
+
+.status-label {
+    font-size:10px;
+    color:var(--muted);
+}
+
+.status {
+    display:flex;
+    align-items:center;
+    gap:7px;
+    color:var(--green);
+    font-size:10px;
+}
+
+.status-dot {
+    height:7px;
+    width:7px;
+    background:var(--green);
+    border-radius:50%;
+    box-shadow:0 0 7px var(--green);
+    animation:pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%,100% {opacity:1;}
+    50% {opacity:.5;}
+}
+
+.status.offline {
+    color:var(--red);
+}
+
+.status.offline .status-dot {
+    background:var(--red);
+    box-shadow:0 0 7px var(--red);
+}
+
+/* SECTIONS */
 
 .section-heading {
-    font-size: 11px;
-    color: var(--green);
-    margin-bottom: 12px;
-    letter-spacing: 1px;
+    color:var(--green);
+    font-size:10px;
+    letter-spacing:1px;
+    margin:20px 0 9px;
+    text-shadow:0 0 7px rgba(121,217,154,.15);
 }
 
-/* Category */
+/* CATEGORIES */
 
 .category {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    margin-bottom: 10px;
-    overflow: hidden;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:5px;
+    margin-bottom:7px;
+    overflow:hidden;
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+.category:hover {
+    border-color:#304b37;
+}
+
+.category[open] {
+    border-color:#31543b;
+    box-shadow:0 0 10px rgba(121,217,154,.04);
 }
 
 .category summary {
-    padding: 15px 13px;
-    cursor: pointer;
-    list-style: none;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 13px;
-    font-weight: bold;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:12px;
+    cursor:pointer;
+    list-style:none;
+    font-size:11px;
+    font-weight:bold;
+    user-select:none;
 }
 
 .category summary::-webkit-details-marker {
-    display: none;
+    display:none;
 }
 
 .category summary::after {
-    content: "+";
-    color: var(--green);
-    font-size: 17px;
+    content:"+";
+    color:var(--green);
+    font-size:15px;
+    transition:transform .25s ease;
 }
 
 .category[open] summary::after {
-    content: "−";
+    transform:rotate(180deg);
 }
+
+/* CATEGORY OPEN ANIMATION */
 
 .category-content {
-    padding: 0 13px 12px;
+    padding:0 12px 5px;
+    animation:contentReveal .25s ease both;
+    transform-origin:top;
 }
 
+@keyframes contentReveal {
+    from {
+        opacity:0;
+        transform:translateY(-5px);
+    }
+    to {
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* PRODUCTS */
+
 .product {
-    padding: 12px 0;
-    border-top: 1px solid var(--border);
+    padding:10px 0;
+    border-top:1px solid var(--border);
+    transition:padding-left .2s ease;
+}
+
+.product:hover {
+    padding-left:4px;
 }
 
 .product-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
 }
 
 .product-name {
-    font-size: 12px;
-    color: var(--text);
+    font-size:11px;
+    color:var(--text);
 }
 
 .product-price {
-    font-size: 11px;
-    color: var(--green);
-    white-space: nowrap;
+    color:var(--green);
+    font-size:10px;
+    white-space:nowrap;
 }
 
-.product-description {
-    font-size: 10px;
-    color: var(--muted);
-    margin-top: 5px;
+.stock {
+    font-size:9px;
+    margin-top:5px;
+    display:block;
 }
 
-/* Contact */
+.stock.available {
+    color:var(--green);
+}
+
+.stock.unavailable {
+    color:var(--red);
+}
+
+.stock::before {
+    content:"●";
+    font-size:7px;
+    margin-right:5px;
+}
+
+/* CONTACT */
 
 .contact {
-    margin-top: 25px;
-    padding: 15px;
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    background: var(--card);
+    margin-top:23px;
+    padding:13px;
+    border:1px solid var(--border);
+    background:var(--card);
+    border-radius:5px;
+    transition:border-color .25s,box-shadow .25s;
+}
+
+.contact:hover {
+    border-color:#31543b;
+    box-shadow:0 0 12px rgba(121,217,154,.05);
 }
 
 .contact-title {
-    font-size: 11px;
-    color: var(--green);
-    margin-bottom: 10px;
+    font-size:10px;
+    color:var(--green);
+    margin-bottom:10px;
 }
 
-.contact a {
-    display: block;
-    text-align: center;
-    padding: 12px;
-    background: #14251a;
-    border: 1px solid #244b30;
-    border-radius: 5px;
-    color: var(--green);
-    text-decoration: none;
-    font-size: 11px;
+.order-button {
+    display:block;
+    width:100%;
+    padding:13px;
+    border:1px solid #244b30;
+    background:#102017;
+    border-radius:4px;
+    color:var(--green);
+    font-family:inherit;
+    font-size:10px;
+    cursor:pointer;
+    transition:
+        background .2s ease,
+        border-color .2s ease,
+        box-shadow .2s ease;
 }
 
-/* Footer */
+.order-button:hover {
+    background:#172b1d;
+    border-color:#79d99a;
+    box-shadow:0 0 10px rgba(121,217,154,.09);
+}
+
+.order-button:active {
+    transform:scale(.99);
+}
 
 footer {
-    color: #48544b;
-    font-size: 9px;
-    text-align: center;
-    margin-top: 25px;
+    color:#48544b;
+    font-size:9px;
+    text-align:center;
+    margin-top:19px;
+    line-height:1.8;
+}
+
+/* POPUP */
+
+.modal {
+    position:fixed;
+    inset:0;
+    z-index:100;
+    background:rgba(0,0,0,0);
+    backdrop-filter:blur(0);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+    visibility:hidden;
+    opacity:0;
+    transition:
+        opacity .25s ease,
+        background .25s ease,
+        backdrop-filter .25s ease,
+        visibility .25s ease;
+}
+
+.modal.show {
+    visibility:visible;
+    opacity:1;
+    background:rgba(0,0,0,.84);
+    backdrop-filter:blur(4px);
+}
+
+.modal-content {
+    width:100%;
+    max-width:360px;
+    padding:19px;
+    background:#0b100d;
+    border:1px solid #294332;
+    border-radius:5px;
+    position:relative;
+    box-shadow:0 0 25px rgba(121,217,154,.05);
+    opacity:0;
+    transform:translateY(10px) scale(.985);
+    transition:
+        opacity .25s ease,
+        transform .3s cubic-bezier(.2,.7,.2,1);
+}
+
+.modal.show .modal-content {
+    opacity:1;
+    transform:translateY(0) scale(1);
+}
+
+.modal-heading {
+    color:var(--green);
+    font-size:12px;
+    margin-bottom:8px;
+}
+
+.modal-subtitle {
+    font-size:10px;
+    color:var(--muted);
+    line-height:1.7;
+    margin-bottom:14px;
+}
+
+.modal-info {
+    border:1px solid var(--border);
+    padding:11px;
+    border-radius:4px;
+    margin-bottom:14px;
+}
+
+.modal-info p {
+    color:var(--muted);
+    font-size:10px;
+    line-height:1.7;
+    margin:5px 0;
+}
+
+.modal-info strong {
+    color:var(--text);
+}
+
+.modal-close {
+    position:absolute;
+    top:10px;
+    right:12px;
+    color:var(--muted);
+    background:none;
+    border:none;
+    font-size:20px;
+    cursor:pointer;
+    transition:color .2s;
+}
+
+.modal-close:hover {
+    color:var(--green);
+}
+
+.modal-contact {
+    display:block;
+    text-align:center;
+    padding:12px;
+    background:#102017;
+    border:1px solid #244b30;
+    border-radius:4px;
+    color:var(--green);
+    font-size:10px;
+    text-decoration:none;
+    transition:background .2s,border-color .2s;
+}
+
+.modal-contact:hover {
+    background:#192e20;
+    border-color:var(--green);
+}
+
+/* ACCESSIBILITY */
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation-duration:.01ms !important;
+        animation-iteration-count:1 !important;
+        transition-duration:.01ms !important;
+    }
 }
 
 </style>
@@ -179,20 +476,33 @@ footer {
 
 <body>
 
+<div class="scanlines"></div>
+
 <div class="container">
 
 <header>
-    <div class="logo">SO<span>/</span>catalogue</div>
-    <div class="subtitle">
-        &gt; premium pharmacy
+    <div class="logo">
+        JMC<span>/</span>pharmacy<span class="cursor"></span>
     </div>
+    <div class="subtitle">&gt; cheap quality pharmaceuticals</div>
 </header>
+
+<!-- STATUS -->
+
+<div class="status-bar">
+
+    <span class="status-label">// STATUS</span>
+
+    <div class="status" id="statusIndicator">
+        <span class="status-dot"></span>
+        <span id="statusText">ACTIVE NOW</span>
+    </div>
+
+</div>
 
 <main>
 
-<div class="section-heading">
-    // CANNABIS PRODUCTS
-</div>
+<div class="section-heading">// CANNABIS</div>
 
 <details class="category">
     <summary>FLOWER</summary>
@@ -201,16 +511,18 @@ footer {
 
         <div class="product">
             <div class="product-top">
-                <span class="product-name">Stardog</span>
+                <span class="product-name">Gelato</span>
                 <span class="product-price">£20 / 3.5g</span>
             </div>
+            <span class="stock available">IN STOCK</span>
         </div>
 
         <div class="product">
             <div class="product-top">
                 <span class="product-name">Smorez</span>
-                <span class="product-price">£30 / 3.5g</span>
+                <span class="product-price">£25 / 3.5g</span>
             </div>
+            <span class="stock available">IN STOCK</span>
         </div>
 
     </div>
@@ -226,68 +538,195 @@ footer {
                 <span class="product-name">Shake</span>
                 <span class="product-price">£15 / 7g</span>
             </div>
-        </div>
-    </div>
-</details>
-
-<details class="category">
-    <summary>HASH</summary>
-
-    <div class="category-content">
-
-        <div class="product">
-            <div class="product-top">
-                <span class="product-name">Triple Filter Hash</span>
-                <span class="product-price">£20 / 3.5</span>
-            </div>
-        </div>
-
-        <div class="product">
-            <div class="product-top">
-                <span class="product-name">Morrocon Black Hash</span>
-                <span class="product-price">£10 / 3.5</span>
-            </div>
+            <span class="stock unavailable">OUT OF STOCK</span>
         </div>
 
     </div>
 </details>
 
-<div class="section-heading">
-    // OTHER PRODUCTS
-</div>
-
 <details class="category">
-    <summary>MAGIC MUSHROOMS</summary>
+    <summary>HASHISH</summary>
 
     <div class="category-content">
 
         <div class="product">
             <div class="product-top">
-                <span class="product-name">Hillbilly Pumpkin</span>
+                <span class="product-name">Triple Filter</span>
+                <span class="product-price">£20 / 3.5g</span>
+            </div>
+            <span class="stock unavailable">OUT OF STOCK</span>
+        </div>
+
+    </div>
+</details>
+
+<details class="category">
+    <summary>THC VAPES</summary>
+
+    <div class="category-content">
+
+        <div class="product">
+            <div class="product-top">
+                <span class="product-name">Pacman</span>
+                <span class="product-price">£20 / 1x</span>
+            </div>
+            <span class="stock unavailable">OUT OF STOCK</span>
+        </div>
+
+    </div>
+</details>
+
+<div class="section-heading">// SUBSTANCES</div>
+
+<details class="category">
+    <summary>PSILOCYBIN MUSHROOMS</summary>
+
+    <div class="category-content">
+
+        <div class="product">
+            <div class="product-top">
+                <span class="product-name">Hillbilly Pumpkins</span>
                 <span class="product-price">£40 / 3.5g</span>
             </div>
+            <span class="stock unavailable">OUT OF STOCK</span>
         </div>
-        
+
+    </div>
+</details>
+    
+<div class="section-heading">// PARAPHERNALIA</div>
+
+<details class="category">
+    <summary></summary>
+
+    <div class="category-content">
+
+        <div class="product">
+            <div class="product-top">
+                <span class="product-name">Pink Elements King Size Papers</span>
+                <span class="product-price">£3</span>
+            </div>
+            <span class="stock available">IN STOCK</span>
+        </div>
+
+        <div class="product">
+            <div class="product-top">
+                <span class="product-name">Gorrila Roach Card</span>
+                <span class="product-price">£3</span>
+            </div>
+            <span class="stock available">IN STOCK</span>
+        </div>
+
+        <div class="product">
+            <div class="product-top">
+                <span class="product-name">Bong/Pipe Screen Mesh</span>
+                <span class="product-price">£3</span>
+            </div>
+            <span class="stock available">IN STOCK</span>
+        </div>
+
+        <span class="product-price">Any 2 for £5</span>
+
     </div>
 </details>
 
+
 <div class="contact">
-    <div class="contact-title">
-        // ACTIVE NOW
-    </div>
+    <div class="contact-title">// CONTACT</div>
 
-    <a href="mailto:contact@example.com">
-        PLACE AN ORDER &gt;
-    </a>
-
-    <footer>
-    NO TICKS // SEND POSTCODES FOR DELIVERY
-</footer>
+    <button class="order-button" onclick="openModal()">
+        VIEW CONTACT INFORMATION &gt;
+    </button>
 </div>
+
+<footer>
+    SO / CATALOGUE<br>
+    ALL RIGHTS RESERVED
+</footer>
 
 </main>
-
 </div>
+
+<!-- POPUP -->
+
+<div class="modal" id="orderModal" onclick="outsideClick(event)">
+
+    <div class="modal-content">
+
+        <button class="modal-close" onclick="closeModal()">×</button>
+
+        <div class="modal-heading">// CONTACT INFORMATION</div>
+
+        <div class="modal-subtitle">
+            Welcome to our catalogue.
+            Please read the information below.
+        </div>
+
+        <div class="modal-info">
+
+            <p>
+                <strong>01 / Availability</strong><br>
+                Check the current system status on the main page.
+            </p>
+
+            <p>
+                <strong>02 / Enquiries</strong><br>
+                Contact us for general information.
+            </p>
+
+            <p>
+                <strong>03 / Response times</strong><br>
+                Messages are answered during business hours.
+            </p>
+
+        </div>
+
+        <a class="modal-contact" href="mailto:contact@example.com">
+            CONTACT US &gt;
+        </a>
+
+    </div>
+</div>
+
+<script>
+
+// SYSTEM STATUS
+
+const IS_ACTIVE = false;
+
+function updateStatus() {
+    const indicator = document.getElementById("statusIndicator");
+    const text = document.getElementById("statusText");
+
+    indicator.classList.toggle("offline", !IS_ACTIVE);
+    text.textContent = IS_ACTIVE ? "ACTIVE NOW" : "NOT ACTIVE";
+}
+
+updateStatus();
+
+// POPUP
+
+function openModal() {
+    document.getElementById("orderModal").classList.add("show");
+    document.body.style.overflow = "hidden";
+}
+
+function closeModal() {
+    document.getElementById("orderModal").classList.remove("show");
+    document.body.style.overflow = "";
+}
+
+function outsideClick(event) {
+    if (event.target.id === "orderModal") {
+        closeModal();
+    }
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") closeModal();
+});
+
+</script>
 
 </body>
 </html>
